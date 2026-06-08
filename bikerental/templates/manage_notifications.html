@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Notifications - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f4f7f9 0%, #e8edf1 100%);
+            color: #000;
+            display: flex;
+            flex-direction: row;
+            min-height: 100vh;
+        }
+
+        /* ---------- Enhanced Navigation Sidebar ---------- */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            gap: 8px;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            padding: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sidebar a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .sidebar a:hover:before,
+        .sidebar a.active:before {
+            width: 100%;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar a i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar a:hover i {
+            transform: scale(1.2);
+        }
+
+        /* ---------- Main Container ---------- */
+        .main-content {
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 0 auto 0 270px;
+            padding: 40px 25px;
+            min-height: 100vh;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .main-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #000000, #007e6b);
+        }
+
+        .main-header h1 {
+            color: #000;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #c0392b;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .logout-btn:hover:before {
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ---------- Table Styles ---------- */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #000000, #333333);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 240px;
+            }
+
+            .sidebar {
+                width: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                height: auto;
+                box-shadow: none;
+                border-bottom: 1px solid #ccc;
+                padding: 15px 0;
+            }
+
+            .sidebar h2 {
+                border-bottom: none;
+                padding: 10px;
+                font-size: 20px;
+            }
+
+            .sidebar a {
+                flex: 0 0 calc(33.333% - 10px);
+                margin: 5px;
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+
+            .sidebar a i {
+                margin-bottom: 5px;
+            }
+
+            .main-content {
+                margin: 0 auto;
+                padding: 20px 15px;
+            }
+
+            .table-container {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header h1 {
+                font-size: 22px;
+            }
+
+            .sidebar a {
+                flex: 0 0 calc(50% - 10px);
+            }
+
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fas fa-cog"></i> Admin Panel</h2>
+        <a href="{% url 'user_home' %}"><i class="fas fa-home"></i> Home</a>
+        <a href="{% url 'manage_users' %}"><i class="fas fa-users"></i> Manage Users</a>
+        <a href="{% url 'manage_bikes' %}"><i class="fas fa-bicycle"></i> Manage Bikes</a>
+        <a href="{% url 'manage_rent' %}"><i class="fas fa-clipboard-list"></i> Manage Rentals</a>
+        <a href="{% url 'manage_feedback' %}"><i class="fas fa-comment-dots"></i> Manage Feedback</a>
+        <a href="{% url 'manage_service_requests' %}"><i class="fas fa-tools"></i> Manage Requests</a>
+        <a href="{% url 'manage_complaints' %}"><i class="fas fa-exclamation-circle"></i> Manage Complaints</a>
+        <a href="{% url 'manage_removal_requests' %}"><i class="fas fa-trash-alt"></i> Manage Removal Requests</a>
+        <a href="{% url 'manage_notifications' %}" class="active"><i class="fas fa-bell"></i> Manage Notifications</a>
+    </div>
+
+    <div class="main-content">
+        <div class="main-header">
+            <h1><i class="fas fa-bell"></i> Manage Notifications</h1>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </form>
+        </div>
+
+        <div class="table-container">
+            {% if notifications %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Message</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for notification in notifications %}
+                            <tr>
+                                <td>{{ notification.user.username }}</td>
+                                <td>{{ notification.message }}</td>
+                                <td>{{ notification.created_at|date:"M d, Y H:i" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-data">
+                    <i class="fas fa-bell-slash" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                    <p>No notifications found.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

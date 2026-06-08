@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f4f7f9 0%, #e8edf1 100%);
+            color: #000;
+            display: flex;
+            flex-direction: row;
+            min-height: 100vh;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ---------- Enhanced Navigation Sidebar ---------- */
+        nav {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            position: fixed;
+            left: 0;
+            top: 75px;
+            height: calc(100vh - 115px);
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            gap: 8px;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover:before,
+        nav a.active:before {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover i {
+            transform: scale(1.2);
+        }
+
+        .nav-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ddd, transparent);
+            margin: 15px 20px;
+        }
+
+        /* ---------- Main Container ---------- */
+        .container {
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 100px auto 60px 250px;
+            padding: 0 25px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .welcome {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 35px;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #000000, #007e6b);
+        }
+
+        /* ---------- Enhanced Card Layout ---------- */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            width: 340px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #000000, #007e6b);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: #000;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000, #333333);
+            color: white;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin: 10px 0;
+            color: #000;
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #333333;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            font-size: 15px;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ---------- Enhanced Animations ---------- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-in-out;
+        }
+
+        .welcome {
+            animation: fadeInUp 0.5s ease-in-out;
+        }
+
+        nav a {
+            animation: slideInLeft 0.5s ease-in-out;
+            animation-fill-mode: both;
+        }
+
+        nav a:nth-child(1) { animation-delay: 0.1s; }
+        nav a:nth-child(2) { animation-delay: 0.15s; }
+        nav a:nth-child(3) { animation-delay: 0.2s; }
+        nav a:nth-child(4) { animation-delay: 0.25s; }
+        nav a:nth-child(5) { animation-delay: 0.3s; }
+        nav a:nth-child(6) { animation-delay: 0.35s; }
+        nav a:nth-child(7) { animation-delay: 0.4s; }
+        nav a:nth-child(8) { animation-delay: 0.45s; }
+        nav a:nth-child(9) { animation-delay: 0.5s; }
+        nav a:nth-child(10) { animation-delay: 0.55s; }
+
+        .warning {
+            animation: pulse 2s infinite;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .status-active {
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.15);
+            color: #856404;
+        }
+
+        /* ---------- Stats Section ---------- */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+            color: #000000;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .container {
+                margin-left: 230px;
+            }
+            
+            nav {
+                width: 200px;
+            }
+            
+            .card {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                height: auto;
+                box-shadow: none;
+                border-bottom: 1px solid #ccc;
+                padding: 15px 0;
+            }
+
+            nav a {
+                flex: 0 0 calc(33.333% - 10px);
+                margin: 5px;
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+
+            nav a i {
+                margin-bottom: 5px;
+            }
+
+            .container {
+                margin: 140px auto 80px;
+                padding: 0 15px;
+                min-height: calc(100vh - 220px);
+            }
+
+            .grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 22px;
+            }
+            
+            nav a {
+                flex: 0 0 calc(50% - 10px);
+            }
+            
+            .welcome {
+                font-size: 18px;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to GreenGlide Dashboard</h1>
+</header>
+
+<nav>
+    <a href="{% url 'index' %}" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="{% url 'my_rides' %}"><i class="fas fa-bicycle"></i> My Rides</a>
+    <a href="{% url 'register_bike' %}"><i class="fas fa-plus-circle"></i> Register Bike</a>
+    <a href="{% url 'my_rental' %}"><i class="fas fa-clipboard-list"></i> Requests</a>
+    <a href="{% url 'request_removal' %}"><i class="fas fa-trash-alt"></i> Request Removal</a>
+    <div class="nav-divider"></div>
+    <a href="{% url 'rent_bike' %}"><i class="fas fa-search"></i> Rent a Bike</a>
+    <a href="{% url 'complaint' %}"><i class="fas fa-exclamation-circle"></i> File Complaint</a>
+    <a href="{% url 'feedback' %}"><i class="fas fa-comment-dots"></i> Feedback</a>
+    <a href="{% url 'service_request' %}"><i class="fas fa-cogs"></i> Services</a>
+    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</nav>
+
+<div class="container">
+    <div class="welcome">
+        Hello, <strong>{{ request.user.username }}</strong> 👋<br>
+        Manage your rides, bikes, and rentals with ease!
+        {% if warning_count > 0 %}
+            <div class="warning">
+                ⚠️ You have received {{ warning_count }} warning(s) for not taking care of rented bikes. Please ensure proper bike care to avoid account suspension.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <i class="fas fa-bicycle" style="font-size: 24px; color: #000000;"></i>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Active Bikes</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-clock" style="font-size: 24px; color: #000000;"></i>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Total Rides</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-star" style="font-size: 24px; color: #000000;"></i>
+            <div class="stat-value">4.8</div>
+            <div class="stat-label">Your Rating</div>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <!-- Profile Card -->
+        <div class="card">
+            <h2><div class="card-icon"><i class="fas fa-user"></i></div> My Profile</h2>
+            {% if request.user.profile_picture %}
+                <img src="{{ request.user.profile_picture.url }}" alt="Profile Picture" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
+            {% else %}
+                <div style="width: 80px; height: 80px; background: #ddd; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 30px;">👤</div>
+            {% endif %}
+            <p><strong>Name:</strong> {{ request.user.first_name }} {{ request.user.last_name }}</p>
+            <p><strong>Phone:</strong> {{ request.user.phone_number }}</p>
+            <p><strong>Address:</strong> {{ request.user.address }}</p>
+            <a href="{% url 'edit_profile' %}" class="btn">Edit Profile</a>
+        </div>
+
+        <!-- My Bikes -->
+        <div class="card" onclick="window.location.href='{% url 'my_bikes' %}'">
+            <h2><div class="card-icon"><i class="fas fa-bicycle"></i></div> My Bikes</h2>
+            {% if bike %}
+                <ul>
+                    {% for bikes in bike|slice:":5" %}
+                        <li><strong>{{ bikes.name }}</strong> — {{ bikes.bike_type }} (₹{{ bikes.price_per_hour }}/hr) <span class="status-badge status-active">Active</span></li>
+                    {% endfor %}
+                </ul>
+                {% if bike|length > 5 %}
+                    <a class="btn" href="{% url 'register_bike' %}">View All</a>
+                {% endif %}
+            {% else %}
+                <p>You have no bikes yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- My Rentals -->
+        <div class="card" onclick="window.location.href='{% url 'my_rides' %}'">
+            <h2><div class="card-icon"><i class="fas fa-clipboard-list"></i></div> My Rentals</h2>
+            {% if rentals %}
+                <ul>
+                    {% for rent in rentals|slice:":5" %}
+                        <li><strong>{{ rent.bike.name }}</strong> — Status: <span style="color:#007e6b">{{ rent.status }}</span></li>
+                    {% endfor %}
+                </ul>
+                {% if rentals|length > 5 %}
+                    <a class="btn" href="{% url 'my_rental' %}">View All</a>
+                {% endif %}
+            {% else %}
+                <p>No rentals found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 GreenGlide. All rights reserved 🌱
+</footer>
+
+</body>
+</html>

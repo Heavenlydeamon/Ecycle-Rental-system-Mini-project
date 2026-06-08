@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Complaint - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f9;
+            color: #000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+        nav {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background: #000000;
+            color: white;
+        }
+        .container {
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        select, textarea {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            background: #000000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #333333;
+        }
+        footer {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>File a Complaint - GreenGlide</h1>
+</header>
+
+<nav>
+    <a href="{% url 'user_home' %}">Home</a>
+    <a href="{% url 'my_rides' %}">My Rides</a>
+    <a href="{% url 'register_bike' %}">Register Bike</a>
+    <a href="{% url 'my_rental' %}">Requests</a>
+    <a href="{% url 'rent_bike' %}">Rent a Bike</a>
+    <a href="{% url 'feedback' %}">Feedback</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<div class="container">
+    <h1>File Complaint</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="bike_id">Select Your Bike:</label>
+        <select name="bike_id" id="bike_select" required>
+            {% for bike in user_bikes %}
+                <option value="{{ bike.id }}">{{ bike.name }} ({{ bike.bike_type }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="renter_id">Select Renter:</label>
+        <select name="renter_id" id="renter_select" required>
+            <!-- Options will be populated based on selected bike -->
+        </select>
+
+        <label for="description">Complaint Description:</label>
+        <textarea name="description" placeholder="Describe the issue with the bike care..." required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+</div>
+
+<footer>
+    &copy; 2025 GreenGlide. All rights reserved 🌱
+</footer>
+
+<script>
+    const bikeRenters = {{ bike_renters_json|safe }};
+    const bikeSelect = document.getElementById('bike_select');
+    const renterSelect = document.getElementById('renter_select');
+
+    function updateRenters() {
+        const bikeId = bikeSelect.value;
+        renterSelect.innerHTML = '';
+        if (bikeRenters[bikeId]) {
+            bikeRenters[bikeId].forEach(renter => {
+                const option = document.createElement('option');
+                option.value = renter.id;
+                option.textContent = renter.username;
+                renterSelect.appendChild(option);
+            });
+        }
+    }
+
+    bikeSelect.addEventListener('change', updateRenters);
+    updateRenters(); // Initial load
+</script>
+
+</body>
+</html>

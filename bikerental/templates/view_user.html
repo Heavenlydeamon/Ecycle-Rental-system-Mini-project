@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View User - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f9;
+            margin: 0;
+            color: #000000;
+        }
+        header {
+            background: #ffffff;
+            padding: 20px;
+            text-align: center;
+            color: #000000;
+        }
+        header h1 { margin: 0; }
+
+        nav {
+            background: white;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+        nav a:hover {
+            background: #000000;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #000000;
+            margin-top: 0;
+        }
+        .section p {
+            font-size: 14px;
+            color: #333333;
+            margin: 5px 0;
+        }
+        .list {
+            list-style: none;
+            padding: 0;
+        }
+        .list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>View User Details</h1>
+</header>
+
+<nav>
+    <a href="{% url 'manage_users' %}">⬅ Back to Manage Users</a>
+</nav>
+
+<div class="container">
+    <div class="section">
+        <h2>User Information</h2>
+        <p><strong>Username:</strong> {{ viewed_user.username }}</p>
+        <p><strong>Name:</strong> {{ viewed_user.first_name }} {{ viewed_user.last_name }}</p>
+        <p><strong>Email:</strong> {{ viewed_user.email }}</p>
+        <p><strong>Phone:</strong> {{ viewed_user.phone_number }}</p>
+        <p><strong>Address:</strong> {{ viewed_user.address }}</p>
+        <p><strong>Aadhaar Number:</strong> {{ viewed_user.aadhar_number|default:"Not provided" }}</p>
+        <p><strong>Aadhaar Verified:</strong> {% if viewed_user.aadhar_verified %}Yes{% else %}No{% endif %}</p>
+        <p><strong>Status:</strong> {% if viewed_user.is_active %}Active{% else %}Blocked{% endif %}</p>
+        <p><strong>Warning Count:</strong> {{ viewed_user.warning_count }}</p>
+        <p><strong>Date Joined:</strong> {{ viewed_user.date_joined|date:"M d, Y" }}</p>
+        {% if viewed_user.profile_picture %}
+            <p><strong>Profile Picture:</strong> <img src="{{ viewed_user.profile_picture.url }}" alt="Profile Picture" style="max-width: 100px;"></p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Rentals ({{ rentals|length }})</h2>
+        {% if rentals %}
+            <ul class="list">
+                {% for rental in rentals %}
+                    <li>
+                        <strong>Bike:</strong> {{ rental.bike.name }} ({{ rental.bike.bike_type }})<br>
+                        <strong>Date:</strong> {{ rental.date }}<br>
+                        <strong>Time:</strong> {{ rental.start_time }} - {{ rental.end_time }}<br>
+                        <strong>Status:</strong> {{ rental.status }}<br>
+                        <strong>Total Price:</strong> ${{ rental.total_price }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No rentals found.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Owned Bikes ({{ bikes|length }})</h2>
+        {% if bikes %}
+            <ul class="list">
+                {% for bike in bikes %}
+                    <li>
+                        <strong>Name:</strong> {{ bike.name }}<br>
+                        <strong>Type:</strong> {{ bike.bike_type }}<br>
+                        <strong>Location:</strong> {{ bike.location }}<br>
+                        <strong>Price per Hour:</strong> ${{ bike.price_per_hour }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No bikes owned.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Complaints Against User ({{ complaints|length }})</h2>
+        {% if complaints %}
+            <ul class="list">
+                {% for complaint in complaints %}
+                    <li>
+                        <strong>Complainant:</strong> {{ complaint.complainant.username }}<br>
+                        <strong>Bike:</strong> {{ complaint.bike.name }}<br>
+                        <strong>Description:</strong> {{ complaint.description }}<br>
+                        <strong>Date:</strong> {{ complaint.created_at|date:"M d, Y H:i" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No complaints found.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Feedbacks Given ({{ feedbacks_given|length }})</h2>
+        {% if feedbacks_given %}
+            <ul class="list">
+                {% for feedback in feedbacks_given %}
+                    <li>
+                        <strong>To:</strong> {{ feedback.user.username }}<br>
+                        <strong>Bike:</strong> {{ feedback.bike.name }}<br>
+                        <strong>Rating:</strong> {{ feedback.rating }}/5<br>
+                        <strong>Review:</strong> {{ feedback.review }}<br>
+                        <strong>Date:</strong> {{ feedback.created_at|date:"M d, Y H:i" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No feedbacks given.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Feedbacks Received ({{ feedbacks_received|length }})</h2>
+        {% if feedbacks_received %}
+            <ul class="list">
+                {% for feedback in feedbacks_received %}
+                    <li>
+                        <strong>From:</strong> {{ feedback.given_by.username }}<br>
+                        <strong>Bike:</strong> {{ feedback.bike.name }}<br>
+                        <strong>Rating:</strong> {{ feedback.rating }}/5<br>
+                        <strong>Review:</strong> {{ feedback.review }}<br>
+                        <strong>Date:</strong> {{ feedback.created_at|date:"M d, Y H:i" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No feedbacks received.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

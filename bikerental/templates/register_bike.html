@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register a Bike - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #f4f7f9;
+            color: #000000;
+        }
+        header {
+            background: #000000;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        nav {
+            background: white;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background: #000000;
+            color: white;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #000000; text-align: center; margin-bottom: 20px; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #000000;
+            color: white;
+            border: none;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #333333; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Register Your Bike</h1>
+</header>
+
+<nav>
+    <a href="{% url 'user_home' %}">Back to Dashboard</a>
+</nav>
+
+    <div class="container">
+    <h2>Bike Details</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Bike Name" required>
+        <input type="text" name="bike_type" placeholder="Type Bike" required>
+        <select name="location" id="location" required>
+            <option value="">Select Location</option>
+            <option value="Kottayam">Kottayam</option>
+            <option value="Ernakulam">Ernakulam</option>
+            <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+            <option value="Kozhikode">Kozhikode</option>
+            <option value="Thrissur">Thrissur</option>
+            <option value="Kollam">Kollam</option>
+            <option value="Palakkad">Palakkad</option>
+            <option value="Alappuzha">Alappuzha</option>
+            <option value="Idukki">Idukki</option>
+            <option value="Kannur">Kannur</option>
+            <option value="Kasaragod">Kasaragod</option>
+            <option value="Malappuram">Malappuram</option>
+            <option value="Pathanamthitta">Pathanamthitta</option>
+            <option value="Wayanad">Wayanad</option>
+        </select>
+        <select name="area" id="area" required>
+            <option value="">Select Area</option>
+        </select>
+        <input type="number" name="price_per_hour" placeholder="Price per hour" min="1" required>
+        <textarea name="description" placeholder="Description" rows="4"></textarea>
+        <input type="file" name="image" accept="image/*">
+        <button type="submit">Register Bike</button>
+    </form>
+</div>
+
+<script>
+    const areas = {
+        'Kottayam': ['Pala Town', 'Kottayam Nehru Stadium', 'Kumarakom', 'Changanassery', 'Ettumanoor'],
+        'Ernakulam': ['Fort Kochi', 'Marine Drive', 'Aluva', 'Edappally', 'Kakkanad'],
+        'Thiruvananthapuram': ['Kovalam', 'Padmanabhaswamy Temple', 'Veli', 'Technopark', 'Attingal'],
+        'Kozhikode': ['Calicut Beach', 'Mananchira Square', 'Mavoor', 'Feroke', 'Koyilandy'],
+        'Thrissur': ['Thrissur Round', 'Guruvayur', 'Irinjalakuda', 'Chalakudy', 'Kodungallur'],
+        'Kollam': ['Ashtamudi Lake', 'Jatayu Earth\'s Center', 'Kollam Beach', 'Paravur', 'Kottarakkara'],
+        'Palakkad': ['Palakkad Fort', 'Silent Valley', 'Malampuzha Dam', 'Chittur', 'Ottappalam'],
+        'Alappuzha': ['Alappuzha Beach', 'Mararikulam', 'Kuttanad', 'Ambalapuzha', 'Haripad'],
+        'Idukki': ['Munnar', 'Thekkady', 'Devikulam', 'Vagamon', 'Idukki Dam'],
+        'Kannur': ['Kannur Beach', 'Muzhappilangad Drive-in Beach', 'Aralam Wildlife Sanctuary', 'Payyambalam Beach', 'Thalassery'],
+        'Kasaragod': ['Bekal Fort', 'Kappil Beach', 'Ranipuram Hill Station', 'Ananthapura Lake Temple', 'Chandragiri Fort'],
+        'Malappuram': ['Nilambur', 'Kottakkal', 'Tirur', 'Perinthalmanna', 'Manjeri'],
+        'Pathanamthitta': ['Sabarimala', 'Gavi', 'Konni', 'Pandalam', 'Aranmula'],
+        'Wayanad': ['Muthanga Wildlife Sanctuary', 'Edakkal Caves', 'Soochipara Falls', 'Banasura Sagar Dam', 'Pookode Lake']
+    };
+
+    document.getElementById('location').addEventListener('change', function() {
+        const location = this.value;
+        const areaSelect = document.getElementById('area');
+        areaSelect.innerHTML = '<option value="">Select Area</option>';
+        if (location && areas[location]) {
+            areas[location].forEach(area => {
+                const option = document.createElement('option');
+                option.value = area;
+                option.textContent = area;
+                areaSelect.appendChild(option);
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent a Bike - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #333333;
+            --accent: #007e6b;
+            --background: #f4f7f9;
+            --card-bg: #ffffff;
+            --text: #000000;
+            --text-light: #666666;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #f4f7f9 0%, #e8edf1 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 25px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(90deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        h2 {
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2em;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        /* District Buttons */
+        .district-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .district-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .district-btn:hover,
+        .district-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .search-bar:before {
+            content: '\f002';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: calc(20% + 15px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            z-index: 2;
+        }
+
+        .search-bar input {
+            width: 60%;
+            max-width: 400px;
+            padding: 14px 15px 14px 45px;
+            border-radius: 30px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            background: var(--card-bg);
+            box-shadow: 0 6px 15px var(--shadow);
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: #fafafa;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Card Layout - More Attractive & Accessible */
+        .all-bikes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .bike-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 16px var(--shadow);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .bike-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            z-index: 1;
+        }
+
+        .bike-card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .bike-card:hover {
+            transform: translateY(-4px) scale(1.005);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .bike-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 140px;
+            flex-shrink: 0;
+        }
+
+        .bike-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .bike-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .bike-card .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            color: white;
+            font-weight: 600;
+            font-size: 1em;
+            text-align: center;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .bike-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .bike-type-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .bike-card .card-content {
+            padding: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bike-card h3 {
+            color: var(--text);
+            margin: 0 0 6px 0;
+            font-size: 1em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bike-card h3:before {
+            content: '\f206';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 0.9em;
+        }
+
+        .bike-card p {
+            margin: 4px 0;
+            color: var(--text-light);
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.3;
+        }
+
+        .bike-card p strong {
+            color: var(--text);
+            min-width: 55px;
+            font-weight: 600;
+        }
+
+        .bike-card .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 10px 0;
+            padding: 6px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .bike-card .price:before {
+            content: '\f155';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.9em;
+        }
+
+        .bike-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .feature-tag {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .bike-card form {
+            padding: 10px;
+            border-top: 1px solid #eee;
+            margin-top: auto;
+            background: #fafafa;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .bike-card label {
+            font-weight: 600;
+            display: block;
+            margin-top: 8px;
+            color: var(--text);
+            font-size: 0.75em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bike-card label:before {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            width: 12px;
+            text-align: center;
+            font-size: 0.8em;
+        }
+
+        label[for^="date_"]:before { content: '\f073'; }
+        label[for^="start_time_"]:before { content: '\f017'; color: var(--success); }
+        label[for^="end_time_"]:before { content: '\f017'; color: var(--danger); }
+        label[for^="pickup_"]:before { content: '\f124'; }
+        label[for^="delivery_"]:before { content: '\f0d1'; color: var(--accent); }
+
+        .bike-card input, .bike-card select, .bike-card textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 4px 0;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 11px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            background: white;
+        }
+
+        .bike-card input:focus, .bike-card select:focus, .bike-card textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+            outline: none;
+        }
+
+        .bike-card .radio-group {
+            display: flex;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .bike-card .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .bike-card .radio-option:hover {
+            border-color: var(--primary);
+            background: rgba(0,0,0,0.02);
+        }
+
+        .bike-card .radio-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        .bike-card button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .bike-card button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), #555);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .bike-card button:hover:before {
+            width: 100%;
+        }
+
+        .bike-card button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .bike-card button:after {
+            content: '\f07a';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .rented-label {
+            padding: 12px;
+            color: var(--success);
+            font-weight: 700;
+            text-align: center;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 6px;
+            margin: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.9em;
+        }
+
+        .rented-label:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 1em;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 30px;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .back-link a:before {
+            content: '\f060';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .back-link a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bike-card {
+            animation: fadeInUp 0.6s ease-in-out;
+            animation-fill-mode: both;
+        }
+
+        .bike-card:nth-child(1) { animation-delay: 0.1s; }
+        .bike-card:nth-child(2) { animation-delay: 0.2s; }
+        .bike-card:nth-child(3) { animation-delay: 0.3s; }
+        .bike-card:nth-child(4) { animation-delay: 0.4s; }
+        .bike-card:nth-child(5) { animation-delay: 0.5s; }
+        .bike-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Responsive improvements */
+        @media (max-width: 1024px) {
+            .all-bikes {
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 20px; margin: 30px auto; }
+            .all-bikes { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+            .bike-card .card-content { padding: 8px; }
+            .bike-card h3 { font-size: 0.95em; }
+            .bike-card p { font-size: 0.75em; }
+            .search-bar input { width: 85%; }
+            .search-bar:before { left: calc(7.5% + 15px); }
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.7em; }
+            .bike-image-container { height: 120px; }
+            .bike-card form { padding: 8px; }
+            .district-buttons { gap: 8px; }
+            .district-btn { padding: 6px 12px; font-size: 0.85em; }
+        }
+
+        @media (max-width: 480px) {
+            .all-bikes { grid-template-columns: 1fr; gap: 12px; }
+            .bike-image-container { height: 110px; }
+            .search-bar input { width: 95%; padding: 12px 15px 12px 40px; }
+            header { padding: 20px 15px; }
+            .container { margin: 25px auto; }
+            .bike-card form { padding: 8px; }
+            .radio-group { flex-direction: column; gap: 6px; }
+            .district-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Rent a Bike</h1>
+</header>
+
+<div class="container">
+    <h2>Available Bikes</h2>
+
+    <!-- Recommended Bikes Section -->
+    {% if recommended_bikes %}
+    <h2 style="margin-top: 50px;">Recommended for You</h2>
+    <div class="all-bikes">
+        {% for bike in recommended_bikes %}
+        <div class="bike-card" data-location="{{ bike.location|lower }}">
+            <div class="bike-image-container">
+                {% if bike.image %}
+                <img src="{{ bike.image.url }}" alt="{{ bike.name }}">
+                {% else %}
+                {% if bike.bike_type == "Mountain" %}
+                <img src="/static/images/image1.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Road" %}
+                <img src="/static/images/images2.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Electric" %}
+                <img src="/static/images/images3.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Hybrid" %}
+                <img src="/static/images/images4.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Cruiser" %}
+                <img src="/static/images/images5.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "BMX" %}
+                <img src="/static/images/images6.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Folding" %}
+                <img src="/static/images/images7.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Vintage" %}
+                <img src="/static/images/images8.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Kids" %}
+                <img src="/static/images/images9.jpg" alt="{{ bike.name }}">
+                {% else %}
+                <img src="/static/images/cycle.jpg" alt="{{ bike.name }}">
+                {% endif %}
+                {% endif %}
+                <div class="image-overlay">{{ bike.name }}</div>
+                <div class="bike-type-badge">{{ bike.bike_type }}</div>
+            </div>
+            <div class="card-content">
+                <h3>{{ bike.name }}</h3>
+                <p><strong>Type:</strong> {{ bike.bike_type }}</p>
+                <p class="price">₹{{ bike.price_per_hour }}/hour</p>
+                <p><strong>Area:</strong> {{ bike.area }}</p>
+                <p><strong>Location:</strong> {{ bike.location }}</p>
+                {% if bike.description %}
+                <p>{{ bike.description }}</p>
+                {% endif %}
+
+                <div class="bike-features">
+                    <span class="feature-tag">Hourly Rental</span>
+                    <span class="feature-tag">Secure Payment</span>
+                    <span class="feature-tag">24/7 Support</span>
+                </div>
+            </div>
+            {% if bike.id not in rented_bike_ids %}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="bike_id" value="{{ bike.id }}">
+                <label for="date_{{ bike.id }}">Rental Date:</label>
+                <input type="date" id="date_{{ bike.id }}" name="rental_date" required>
+                <label for="start_time_{{ bike.id }}">Start Time:</label>
+                <input type="time" id="start_time_{{ bike.id }}" name="start_time" required>
+                <label for="end_time_{{ bike.id }}">End Time:</label>
+                <input type="time" id="end_time_{{ bike.id }}" name="end_time" required>
+                <label>Delivery Option:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="pickup_{{ bike.id }}" name="delivery_option" value="pickup" checked>
+                        <label for="pickup_{{ bike.id }}">Pick Up</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="delivery_{{ bike.id }}" name="delivery_option" value="delivery">
+                        <label for="delivery_{{ bike.id }}">Delivery (+₹50 extra)</label>
+                    </div>
+                </div>
+                <div id="pickup_location_div_{{ bike.id }}" style="display: block;">
+                    <label for="pickup_location_{{ bike.id }}">Pickup Location:</label>
+                    <select id="pickup_location_{{ bike.id }}" name="pickup_location">
+                        {% for loc, areas in areas_by_location.items %}
+                        {% if loc == bike.location %}
+                        {% for area in areas %}
+                        <option value="{{ area }}" {% if area == bike.area %}selected{% endif %}>{{ area }}</option>
+                        {% endfor %}
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div id="delivery_address_div_{{ bike.id }}" style="display: none;">
+                    <label for="delivery_address_{{ bike.id }}">Delivery Address:</label>
+                    <textarea id="delivery_address_{{ bike.id }}" name="delivery_address" rows="2" placeholder="Enter delivery address"></textarea>
+                </div>
+                <button type="submit">Rent Now</button>
+            </form>
+            {% else %}
+            <div class="rented-label">
+                Already Rented
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- District Buttons -->
+    <div class="district-buttons">
+        <button class="district-btn active" data-location="all">All Districts</button>
+        {% regroup bikes by location as location_groups %}
+        {% for group in location_groups %}
+        <button class="district-btn" data-location="{{ group.grouper|lower }}">{{ group.grouper }}</button>
+        {% endfor %}
+    </div>
+
+    <!-- Search bar for district/location -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by district/location...">
+    </div>
+
+    <!-- All bikes flat list -->
+    <div class="all-bikes">
+        {% for bike in bikes %}
+        <div class="bike-card" data-location="{{ bike.location|lower }}">
+            <div class="bike-image-container">
+                {% if bike.image %}
+                <img src="{{ bike.image.url }}" alt="{{ bike.name }}">
+                {% else %}
+                {% if bike.bike_type == "Mountain" %}
+                <img src="/static/images/image1.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Road" %}
+                <img src="/static/images/images2.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Electric" %}
+                <img src="/static/images/images3.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Hybrid" %}
+                <img src="/static/images/images4.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Cruiser" %}
+                <img src="/static/images/images5.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "BMX" %}
+                <img src="/static/images/images6.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Folding" %}
+                <img src="/static/images/images7.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Vintage" %}
+                <img src="/static/images/images8.jpg" alt="{{ bike.name }}">
+                {% elif bike.bike_type == "Kids" %}
+                <img src="/static/images/images9.jpg" alt="{{ bike.name }}">
+                {% else %}
+                <img src="/static/images/cycle.jpg" alt="{{ bike.name }}">
+                {% endif %}
+                {% endif %}
+                <div class="image-overlay">{{ bike.name }}</div>
+                <div class="bike-type-badge">{{ bike.bike_type }}</div>
+            </div>
+            <div class="card-content">
+                <h3>{{ bike.name }}</h3>
+                <p><strong>Type:</strong> {{ bike.bike_type }}</p>
+                <p class="price">₹{{ bike.price_per_hour }}/hour</p>
+                <p><strong>Area:</strong> {{ bike.area }}</p>
+                <p><strong>Location:</strong> {{ bike.location }}</p>
+                {% if bike.description %}
+                <p>{{ bike.description }}</p>
+                {% endif %}
+                
+                <div class="bike-features">
+                    <span class="feature-tag">Hourly Rental</span>
+                    <span class="feature-tag">Secure Payment</span>
+                    <span class="feature-tag">24/7 Support</span>
+                </div>
+            </div>
+            {% if bike.id not in rented_bike_ids %}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="bike_id" value="{{ bike.id }}">
+                <label for="date_{{ bike.id }}">Rental Date:</label>
+                <input type="date" id="date_{{ bike.id }}" name="rental_date" required>
+                <label for="start_time_{{ bike.id }}">Start Time:</label>
+                <input type="time" id="start_time_{{ bike.id }}" name="start_time" required>
+                <label for="end_time_{{ bike.id }}">End Time:</label>
+                <input type="time" id="end_time_{{ bike.id }}" name="end_time" required>
+                <label>Delivery Option:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="pickup_{{ bike.id }}" name="delivery_option" value="pickup" checked>
+                        <label for="pickup_{{ bike.id }}">Pick Up</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="delivery_{{ bike.id }}" name="delivery_option" value="delivery">
+                        <label for="delivery_{{ bike.id }}">Delivery (+₹50 extra)</label>
+                    </div>
+                </div>
+                <div id="pickup_location_div_{{ bike.id }}" style="display: block;">
+                    <label for="pickup_location_{{ bike.id }}">Pickup Location:</label>
+                    <select id="pickup_location_{{ bike.id }}" name="pickup_location">
+                        {% for loc, areas in areas_by_location.items %}
+                        {% if loc == bike.location %}
+                        {% for area in areas %}
+                        <option value="{{ area }}" {% if area == bike.area %}selected{% endif %}>{{ area }}</option>
+                        {% endfor %}
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div id="delivery_address_div_{{ bike.id }}" style="display: none;">
+                    <label for="delivery_address_{{ bike.id }}">Delivery Address:</label>
+                    <textarea id="delivery_address_{{ bike.id }}" name="delivery_address" rows="2" placeholder="Enter delivery address"></textarea>
+                </div>
+                <button type="submit">Rent Now</button>
+            </form>
+            {% else %}
+            <div class="rented-label">
+                Already Rented
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="back-link">
+        <a href="{% url 'user_home' %}">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    // District buttons functionality
+    const districtBtns = document.querySelectorAll('.district-btn');
+    const bikeCards = document.querySelectorAll('.bike-card');
+
+    districtBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            districtBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const loc = btn.dataset.location;
+            bikeCards.forEach(card => {
+                const cardLoc = card.getAttribute('data-location');
+                if (loc === 'all' || cardLoc === loc) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Search/filter functionality
+    const searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener('keyup', () => {
+        const query = searchInput.value.toLowerCase();
+        bikeCards.forEach(card => {
+            const location = card.getAttribute('data-location');
+            if (location.includes(query)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Delivery option toggle
+    {% for bike in bikes %}
+    const deliveryRadio{{ bike.id }} = document.getElementById('delivery_{{ bike.id }}');
+    const pickupRadio{{ bike.id }} = document.getElementById('pickup_{{ bike.id }}');
+    const addressDiv{{ bike.id }} = document.getElementById('delivery_address_div_{{ bike.id }}');
+    const pickupDiv{{ bike.id }} = document.getElementById('pickup_location_div_{{ bike.id }}');
+
+    if (deliveryRadio{{ bike.id }}) {
+        deliveryRadio{{ bike.id }}.addEventListener('change', () => {
+            if (deliveryRadio{{ bike.id }}.checked) {
+                addressDiv{{ bike.id }}.style.display = 'block';
+                pickupDiv{{ bike.id }}.style.display = 'none';
+            }
+        });
+    }
+
+    if (pickupRadio{{ bike.id }}) {
+        pickupRadio{{ bike.id }}.addEventListener('change', () => {
+            if (pickupRadio{{ bike.id }}.checked) {
+                addressDiv{{ bike.id }}.style.display = 'none';
+                pickupDiv{{ bike.id }}.style.display = 'block';
+            }
+        });
+    }
+    {% endfor %}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Details - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f9;
+            margin: 0;
+            color: #000000;
+        }
+        header {
+            background: #ffffff;
+            padding: 20px;
+            text-align: center;
+            color: #000000;
+        }
+        header h1 { margin: 0; }
+
+        nav {
+            background: white;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+        nav a:hover {
+            background: #000000;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .bike-details {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .bike-details img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .bike-details h2 {
+            color: #000000;
+            margin-top: 0;
+        }
+        .bike-details p {
+            font-size: 16px;
+            color: #333333;
+            margin: 10px 0;
+        }
+
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .section h3 {
+            color: #000000;
+            margin-top: 0;
+        }
+        .section table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .section th, .section td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .section th {
+            background: #f4f7f9;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bike Details</h1>
+</header>
+
+<nav>
+    <a href="{% url 'manage_bikes' %}">⬅ Back to Manage Bikes</a>
+</nav>
+
+<div class="container">
+    <div class="bike-details">
+        {% if bike.image %}
+            <img src="{{ bike.image.url }}" alt="{{ bike.name }}">
+        {% endif %}
+        <h2>{{ bike.name }}</h2>
+        <p><strong>Owner:</strong> {{ bike.owner.first_name }} {{ bike.owner.last_name }} ({{ bike.owner.username }})</p>
+        <p><strong>Type:</strong> {{ bike.bike_type }}</p>
+        <p><strong>Price/hour:</strong> ₹{{ bike.price_per_hour }}</p>
+        <p><strong>Location:</strong> {{ bike.location }}</p>
+        <p><strong>Area:</strong> {{ bike.area }}</p>
+        <p><strong>Description:</strong> {{ bike.description|default:"No description provided." }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Rentals</h3>
+        {% if rentals %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Duration</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rental in rentals %}
+                        <tr>
+                            <td>{{ rental.user.first_name }} {{ rental.user.last_name }}</td>
+                            <td>{{ rental.date }}</td>
+                            <td>{{ rental.start_time }}</td>
+                            <td>{{ rental.end_time }}</td>
+                            <td>{{ rental.duration }} hours</td>
+                            <td>₹{{ rental.total_price }}</td>
+                            <td>{{ rental.status }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No rentals found for this bike.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Ratings & Reviews</h3>
+        {% if ratings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Given By</th>
+                        <th>Rating</th>
+                        <th>Review</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rating in ratings %}
+                        <tr>
+                            <td>{{ rating.given_by.first_name }} {{ rating.given_by.last_name }}</td>
+                            <td>{{ rating.rating }}/5</td>
+                            <td>{{ rating.review|default:"No review" }}</td>
+                            <td>{{ rating.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No ratings found for this bike.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Service Requests</h3>
+        {% if service_requests %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in service_requests %}
+                        <tr>
+                            <td>{{ request.user.first_name }} {{ request.user.last_name }}</td>
+                            <td>{{ request.description }}</td>
+                            <td>{{ request.status }}</td>
+                            <td>{{ request.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No service requests found for this bike.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Repair History</h3>
+        {% if service_requests %}
+            {% for request in service_requests %}
+                {% if request.status == 'completed' %}
+                    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px;">
+                        <p><strong>Requested by:</strong> {{ request.user.first_name }} {{ request.user.last_name }}</p>
+                        <p><strong>Description:</strong> {{ request.description }}</p>
+                        <p><strong>Completed on:</strong> {{ request.completed_at|date:"M d, Y H:i" }}</p>
+                        <p><strong>Repair Cost:</strong> ₹{{ request.repair_cost }}</p>
+                        <p><strong>Technician:</strong> {{ request.technician }}</p>
+                        {% if request.repair_notes %}
+                            <p><strong>Repair Notes:</strong> {{ request.repair_notes }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p>No repair history found for this bike.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Complaints</h3>
+        {% if complaints %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Complainant</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                        <tr>
+                            <td>{{ complaint.complainant.first_name }} {{ complaint.complainant.last_name }}</td>
+                            <td>{{ complaint.description }}</td>
+                            <td>{{ complaint.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No complaints found for this bike.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

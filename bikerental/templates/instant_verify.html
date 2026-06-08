@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification for Instant Rent - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #f4f7f9;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #000, #333);
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(to right, #333, #555);
+        }
+        .resend {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .resend:hover {
+            text-decoration: underline;
+        }
+        .timer {
+            color: #ff0000;
+            font-weight: 600;
+        }
+        .back-link {
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Email Verification</h1>
+    <p>Enter the OTP sent to your email: {{ user.email }}</p>
+    <p class="timer">Time remaining: <span id="timer">10:00</span></p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <button type="submit">Verify OTP</button>
+    </form>
+
+    <a href="{% url 'instant_rent_verify' bike.id %}" class="resend">Resend OTP</a>
+
+    <div class="back-link">
+        <a href="{% url 'rent_bike' %}">← Back to Rent Bike</a>
+    </div>
+</div>
+
+<script>
+    // Countdown timer
+    let timeLeft = 600; // 10 minutes in seconds
+    const timerElement = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(countdown);
+            timerElement.textContent = "Expired";
+            alert("OTP has expired. Please resend.");
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>

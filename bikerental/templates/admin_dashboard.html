@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f4f7f9 0%, #e8edf1 100%);
+            color: #000;
+            display: flex;
+            flex-direction: row;
+            min-height: 100vh;
+        }
+
+        /* ---------- Enhanced Navigation Sidebar ---------- */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            gap: 8px;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            padding: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sidebar a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .sidebar a:hover:before,
+        .sidebar a.active:before {
+            width: 100%;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar a i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar a:hover i {
+            transform: scale(1.2);
+        }
+
+        /* ---------- Main Container ---------- */
+        .main-content {
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 0 auto 0 270px;
+            padding: 40px 25px;
+            min-height: 100vh;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .main-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #000000, #007e6b);
+        }
+
+        .main-header h1 {
+            color: #000;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #c0392b;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .logout-btn:hover:before {
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ---------- Enhanced Card Layout ---------- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #000000, #007e6b);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: #000;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000, #333333);
+            color: white;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin: 10px 0;
+            color: #000;
+            font-size: 15px;
+        }
+
+        .card a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #333333;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .card a:hover:before {
+            width: 100%;
+        }
+
+        .card a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ---------- Enhanced Animations ---------- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-in-out;
+        }
+
+        .main-header {
+            animation: fadeInUp 0.5s ease-in-out;
+        }
+
+        .sidebar a {
+            animation: slideInLeft 0.5s ease-in-out;
+            animation-fill-mode: both;
+        }
+
+        .sidebar a:nth-child(1) { animation-delay: 0.1s; }
+        .sidebar a:nth-child(2) { animation-delay: 0.15s; }
+        .sidebar a:nth-child(3) { animation-delay: 0.2s; }
+        .sidebar a:nth-child(4) { animation-delay: 0.25s; }
+        .sidebar a:nth-child(5) { animation-delay: 0.3s; }
+        .sidebar a:nth-child(6) { animation-delay: 0.35s; }
+        .sidebar a:nth-child(7) { animation-delay: 0.4s; }
+        .sidebar a:nth-child(8) { animation-delay: 0.45s; }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 240px;
+            }
+            
+            .sidebar {
+                width: 220px;
+            }
+            
+            .card {
+                min-width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                height: auto;
+                box-shadow: none;
+                border-bottom: 1px solid #ccc;
+                padding: 15px 0;
+            }
+
+            .sidebar h2 {
+                border-bottom: none;
+                padding: 10px;
+                font-size: 20px;
+            }
+
+            .sidebar a {
+                flex: 0 0 calc(33.333% - 10px);
+                margin: 5px;
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+
+            .sidebar a i {
+                margin-bottom: 5px;
+            }
+
+            .main-content {
+                margin: 0 auto;
+                padding: 20px 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header h1 {
+                font-size: 22px;
+            }
+            
+            .sidebar a {
+                flex: 0 0 calc(50% - 10px);
+            }
+            
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fas fa-cog"></i> Admin Panel</h2>
+        <a href="{% url 'user_home' %}"><i class="fas fa-home"></i> Home</a>
+        <a href="{% url 'manage_users' %}"><i class="fas fa-users"></i> Manage Users</a>
+        <a href="{% url 'manage_bikes' %}"><i class="fas fa-bicycle"></i> Manage Bikes</a>
+        <a href="{% url 'manage_rent' %}"><i class="fas fa-clipboard-list"></i> Manage Rentals</a>
+        <a href="{% url 'manage_feedback' %}"><i class="fas fa-comment-dots"></i> Manage Feedback</a>
+        <a href="{% url 'manage_service_requests' %}"><i class="fas fa-tools"></i> Manage Requests</a>
+        <a href="{% url 'manage_complaints' %}"><i class="fas fa-exclamation-circle"></i> Manage Complaints</a>
+        <a href="{% url 'manage_removal_requests' %}"><i class="fas fa-trash-alt"></i> Manage Removal Requests</a>
+        <a href="{% url 'manage_notifications' %}"><i class="fas fa-bell"></i> Manage Notifications</a>
+    </div>
+
+    <div class="main-content">
+        <div class="main-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Welcome, Admin</h1>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </form>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-users"></i></div> Manage Users</h2>
+                <p>View, edit, or remove users from the GreenGlide platform.</p>
+                <a href="{% url 'manage_users' %}">Go to Users</a>
+            </div>
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-bicycle"></i></div> Manage Bikes</h2>
+                <p>Oversee registered bikes and their rental statuses.</p>
+                <a href="{% url 'manage_bikes' %}">Go to Bikes</a>
+            </div>
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-clipboard-list"></i></div> Manage Rentals</h2>
+                <p>Track all ride activities and manage bookings.</p>
+                <a href="{% url 'manage_rent' %}">Go to Rides</a>
+            </div>
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-comment-dots"></i></div> Manage Feedback</h2>
+                <p>Review and respond to feedback from users.</p>
+                <a href="{% url 'manage_feedback' %}">Go to Feedback</a>
+            </div>
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-tools"></i></div> Manage Service Requests</h2>
+                <p>Handle bike repair requests from users.</p>
+                <a href="{% url 'manage_service_requests' %}">Go to Requests</a>
+            </div>
+
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-exclamation-circle"></i></div> Manage Complaints</h2>
+                <p>Review complaints filed by bike owners.</p>
+                <a href="{% url 'manage_complaints' %}">Go to Complaints</a>
+            </div>
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-trash-alt"></i></div> Manage Removal Requests</h2>
+                <p>Approve or deny bike removal requests from owners.</p>
+                <a href="{% url 'manage_removal_requests' %}">Go to Removal Requests</a>
+            </div>
+            <div class="card">
+                <h2><div class="card-icon"><i class="fas fa-bell"></i></div> Manage Notifications</h2>
+                <p>View notifications sent to bike owners about returns.</p>
+                <a href="{% url 'manage_notifications' %}">Go to Notifications</a>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section" style="margin-top: 60px;">
+            <h2 style="text-align: center; margin-bottom: 40px; color: #000; font-size: 24px; font-weight: 700;">Rental Analytics</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 40px;">
+                <div style="background: white; border-radius: 18px; padding: 28px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #000; font-size: 20px;">Daily Rentals (Last 30 Days)</h3>
+                    <canvas id="dailyChart"></canvas>
+                </div>
+                <div style="background: white; border-radius: 18px; padding: 28px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #000; font-size: 20px;">Monthly Rentals (Last 12 Months)</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Daily Rentals Chart
+        const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+        const dailyChart = new Chart(dailyCtx, {
+            type: 'line',
+            data: {
+                labels: {{ daily_labels|safe }},
+                datasets: [{
+                    label: 'Rentals',
+                    data: {{ daily_data|safe }},
+                    borderColor: '#000000',
+                    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Monthly Rentals Chart
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        const monthlyChart = new Chart(monthlyCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ monthly_labels|safe }},
+                datasets: [{
+                    label: 'Rentals',
+                    data: {{ monthly_data|safe }},
+                    backgroundColor: '#000000',
+                    borderColor: '#333333',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

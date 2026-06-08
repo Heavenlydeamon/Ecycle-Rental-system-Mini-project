@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f9;
+            color: #000;
+            display: flex;
+            flex-direction: row;
+            min-height: 100vh;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- Navigation Sidebar ---------- */
+        nav {
+            background: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 75px;
+            height: calc(100vh - 115px);
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 0;
+            gap: 8px;
+            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+        }
+
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            display: block;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #000000;
+            color: white;
+            border-radius: 6px;
+        }
+
+        /* ---------- Main Container ---------- */
+        .container {
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 100px auto 60px 220px;
+            padding: 0 20px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            font-size: 24px;
+            color: #000;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #333333;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            font-size: 15px;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 768px) {
+            nav {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+                height: auto;
+                box-shadow: none;
+                border-bottom: 1px solid #ccc;
+            }
+
+            .container {
+                margin: 140px auto 80px;
+                padding: 0 10px;
+                min-height: calc(100vh - 220px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Edit Profile - GreenGlide</h1>
+</header>
+
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'my_rides' %}">My Rides</a>
+        <a href="{% url 'register_bike' %}">Register Bike</a>
+        <a href="{% url 'my_rental' %}">Requests</a>
+        <a href="{% url 'request_removal' %}">Request Removal</a>
+        <a href="{% url 'rent_bike' %}">Rent a Bike</a>
+        <a href="{% url 'complaint' %}">File Complaint</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+<div class="container">
+    <div class="form-container">
+        <h2>Edit Your Profile</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone_number">Phone Number</label>
+                <input type="text" id="phone_number" name="phone_number" value="{{ user.phone_number }}">
+            </div>
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address">{{ user.address }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="aadhar_number">Aadhaar Number</label>
+                <input type="text" id="aadhar_number" name="aadhar_number" value="{{ user.aadhar_number }}" {% if user.aadhar_verified %}readonly{% endif %}>
+            </div>
+            <div class="form-group">
+                <label for="profile_picture">Profile Picture</label>
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="Current Profile Picture" style="max-width: 150px; max-height: 150px; border-radius: 50%; margin-bottom: 10px;">
+                {% endif %}
+                <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+            </div>
+            <div class="button-group">
+                <button type="submit" class="btn">Update Profile</button>
+                <a href="{% url 'user_home' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 GreenGlide. All rights reserved 🌱
+</footer>
+
+</body>
+</html>

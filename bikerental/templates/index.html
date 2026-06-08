@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - GreenGlide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #131c2e;
+            --bg-card-hover: #1b273f;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #10b981;
+            /* Emerald Green */
+            --primary-glow: rgba(16, 185, 129, 0.2);
+            --secondary: #06b6d4;
+            /* Cyber Cyan */
+            --secondary-glow: rgba(6, 182, 212, 0.2);
+            --border: rgba(255, 255, 255, 0.06);
+            --font: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* ============== NAVIGATION ============== */
+        nav {
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a.nav-item {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 24px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        nav a.nav-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* ============== HERO SECTION ============== */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(circle at 50% -20%, rgba(6, 182, 212, 0.15), transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.05), transparent 50%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)" /></svg>');
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        .hero h2 {
+            font-size: clamp(40px, 6vw, 76px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            max-width: 900px;
+            background: linear-gradient(135deg, #fff 30%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            max-width: 600px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ============== BUTTONS ============== */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: var(--bg-dark);
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============== GENERAL SECTIONS ============== */
+        section {
+            padding: 100px 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        /* ============== INTRO BODY SECTION ============== */
+        .body-container {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .body-text {
+            flex: 1;
+        }
+
+        .body-text h2 {
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .body-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .body-images {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .body-images img {
+            width: 100%;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        .small-img {
+            height: 220px;
+        }
+
+        .large-img {
+            grid-column: 1 / span 2;
+            height: 300px;
+        }
+
+        .body-images img:hover {
+            transform: scale(1.02) translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        /* ============== CARDS GRID GLOBAL ============== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        /* ============== SHOP CATEGORY ============== */
+        .shop-category-section {
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .shop-category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .shop-category-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .shop-category-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-content {
+            padding: 28px;
+        }
+
+        .shop-category-card h3 {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .shop-category-card p {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* ============== WHAT WE OFFER ============== */
+        .offer-section {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .offer-section>p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .offer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: left;
+            transition: all 0.4s ease;
+        }
+
+        .offer-card:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .offer-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .offer-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .offer-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ============== TESTIMONIAL SECTION ============== */
+        .testimonial-section {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .testimonial-section>p.section-subtitle {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 2px solid rgba(16, 185, 129, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover .testimonial-img {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .testimonial-card strong {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 17px;
+            color: var(--text-main);
+        }
+
+        .testimonial-card .role {
+            display: block;
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ============== ABOUT SECTION ============== */
+        .about-section {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .about-section h2 {
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-section>p {
+            color: var(--text-muted);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ============== FOOTER ============== */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 60px 6%;
+            margin: 0;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+
+        footer .footer-left,
+        footer .footer-middle,
+        footer .footer-right {
+            flex: 1;
+        }
+
+        footer .footer-left strong {
+            font-weight: 800;
+            font-size: 20px;
+            display: block;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer .footer-left p {
+            margin: 8px 0;
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        footer .footer-middle strong,
+        footer .footer-right strong {
+            font-weight: 700;
+            font-size: 15px;
+            display: block;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        footer .footer-middle p,
+        footer .footer-right p {
+            margin: 10px 0;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        footer .footer-middle p:hover,
+        footer .footer-right p:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        /* ============== SCROLL ANIMATIONS ============== */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-animate-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-animate-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ============== RESPONSIVE ============== */
+        @media (max-width: 968px) {
+            .body-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            section {
+                padding: 60px 4%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .body-images {
+                grid-template-columns: 1fr;
+            }
+
+            .large-img {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============== NAVIGATION ============== -->
+    <nav>
+        <a href="{% url 'index' %}" class="nav-logo">GreenGlide</a>
+        <div class="nav-links">
+            <a href="{% url 'login' %}" class="nav-item">Login</a>
+            <a href="{% url 'register' %}" class="nav-item">Register</a>
+            <a href="{% url 'user_home' %}" class="nav-item">Profile</a>
+        </div>
+    </nav>
+
+    <!-- ============== HERO SECTION ============== -->
+    <div class="hero">
+        <h2>Ride Green.<br>Ride Smart.</h2>
+        <p>Join the eco-conscious mobility revolution today</p>
+        <div class="hero-buttons">
+            <a href="{% url 'register' %}" class="btn">Get Started</a>
+            <a href="{% url 'login' %}" class="btn secondary">Sign In</a>
+        </div>
+    </div>
+
+    <!-- ============== INTRO BODY SECTION ============== -->
+    <section class="body-section">
+        <div class="body-container">
+            <div class="body-text scroll-animate-left">
+                <h2>Take Urban Transportation to the Next Level</h2>
+                <p>Our vision reimagines how cities move—making mobility cleaner, smarter, and more inclusive. From
+                    eco-friendly vehicles to seamless digital integration, we're building systems that reduce
+                    congestion, lower emissions, and elevate everyday journeys.</p>
+            </div>
+            <div class="body-images scroll-animate-right">
+                <img src="{% static 'images/Mountain Explorer.jpg' %}" alt="Bike 1" class="small-img">
+                <img src="{% static 'images/Touring pro.jpg' %}" alt="Bike 2" class="small-img">
+                <img src="{% static 'images/Urban Cruiser.jpg' %}" alt="Bike 3" class="large-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== SHOP BY CATEGORY ============== -->
+    <section class="shop-category-section">
+        <h2>Shop by Category</h2>
+        <div class="cards-grid">
+            <div class="shop-category-card scroll-animate">
+                <img src="{% static 'images/Mountain Explorer.jpg' %}" alt="Urban Cruiser">
+                <div class="card-content">
+                    <h3>Urban Cruiser</h3>
+                    <p>Rent for $5 / hr</p>
+                </div>
+            </div>
+            <div class="shop-category-card scroll-animate">
+                <img src="{% static 'images/images7.jpg' %}" alt="Touring Pro">
+                <div class="card-content">
+                    <h3>Touring Pro</h3>
+                    <p>Rent for $4 / hr</p>
+                </div>
+            </div>
+            <div class="shop-category-card scroll-animate">
+                <img src="{% static 'images/images5.jpg' %}" alt="Mountain Explorer">
+                <div class="card-content">
+                    <h3>Mountain Explorer</h3>
+                    <p>Rent for $10 / hr</p>
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'rent_bike' %}" class="btn scroll-animate">Rent Now</a>
+    </section>
+
+    <!-- ============== WHAT WE OFFER ============== -->
+    <section class="offer-section">
+        <h2>What We Offer</h2>
+        <p>From eco-friendly rides to seamless booking, we're redefining urban mobility—one pedal at a time</p>
+        <div class="cards-grid">
+            <div class="offer-card scroll-animate">
+                <img src="{% static 'images/service section/utility.jpg' %}" alt="Utility e-Cycles" class="offer-img">
+                <h3>Utility e-Cycles</h3>
+                <p>High-performance electric vehicles with the capability to transport you that extra mile.</p>
+            </div>
+            <div class="offer-card scroll-animate">
+                <img src="{% static 'images/service section/services.jpg' %}" alt="Seamless Repairs" class="offer-img">
+                <h3>Seamless Repairs</h3>
+                <p>No need to worry about wear and tear. Repairs and maintenance are on us.</p>
+            </div>
+        </div>
+        <a href="{% url 'service_request' %}" class="btn secondary scroll-animate">Explore Services</a>
+    </section>
+
+    <!-- ============== TESTIMONIALS ============== -->
+    <section class="testimonial-section">
+        <h2>What Our Riders Say</h2>
+        <div class="cards-grid">
+            <div class="testimonial-card scroll-animate">
+                <img src="{% static 'images/feedback/Diana.jpg' %}" alt="Sarah" class="testimonial-img">
+                <strong>Sarah</strong>
+                <span class="role">Verified Rider</span>
+                <p>"Great experiences — highly recommend to anyone looking for an eco-friendly commute."</p>
+            </div>
+            <div class="testimonial-card scroll-animate">
+                <img src="{% static 'images/feedback/Akshay.jpg' %}" alt="Alan" class="testimonial-img">
+                <strong>Alan</strong>
+                <span class="role">Verified Rider</span>
+                <p>"Enjoyed the cruise. Smooth booking, well-maintained bikes, and great value."</p>
+            </div>
+            <div class="testimonial-card scroll-animate">
+                <img src="{% static 'images/feedback/Charlie.jpg' %}" alt="Sheryas" class="testimonial-img">
+                <strong>Sheryas</strong>
+                <span class="role">Verified Rider</span>
+                <p>"I like what this site is offering — clean UI, reliable service, and fair pricing."</p>
+            </div>
+        </div>
+        <a href="{% url 'feedback' %}" class="btn secondary scroll-animate">Share Feedback</a>
+    </section>
+
+    <!-- ============== ABOUT SECTION ============== -->
+    <section class="about-section">
+        <h2>About GreenGlide</h2>
+        <p>GreenGlide connects eco-conscious riders and bike owners for a smarter, cleaner, and more enjoyable
+            commuting experience. Whether you need a ride or have one to offer — GreenGlide makes it effortless,
+            sustainable, and rewarding.</p>
+        <div class="cards-grid">
+            <div class="feature-card scroll-animate">
+                <span class="feature-icon">🌿</span>
+                <h3>Eco-Friendly Travel</h3>
+                <p>Choose green transportation and reduce your carbon footprint while enjoying the fresh air.</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <span class="feature-icon">⚙️</span>
+                <h3>Easy Rentals</h3>
+                <p>Book your ride instantly with a smooth, transparent process — anytime, anywhere.</p>
+            </div>
+            <div class="feature-card scroll-animate">
+                <span class="feature-icon">🤝</span>
+                <h3>Trusted Community</h3>
+                <p>Join a verified community of riders and bike owners who care about the planet and good rides.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+    <footer>
+        <div class="footer-left">
+            <strong>GreenGlide©</strong>
+            <p>Connect with us</p>
+            <strong>RidewithGreenGlide.com</strong>
+        </div>
+        <div class="footer-middle">
+            <strong>Links</strong>
+            <p><a href="{% url 'feedback' %}">Contact Us</a></p>
+            <p><a href="{% url 'service_request' %}">Service</a></p>
+            <p><a href="{% url 'rent_bike' %}">Rent</a></p>
+            <p><a href="{% url 'index' %}">Home</a></p>
+        </div>
+        <div class="footer-right">
+            <strong>Social</strong>
+            <p><img src="{% static 'images/icons/facebook.png' %}" alt="Facebook"
+                    style="width:16px; height:16px; vertical-align:middle; margin-right:6px;">Facebook</p>
+            <p><img src="{% static 'images/icons/download.jpg' %}" alt="Instagram"
+                    style="width:16px; height:16px; vertical-align:middle; margin-right:6px;">Instagram</p>
+            <p><img src="{% static 'images/icons/x.png' %}" alt="X"
+                    style="width:16px; height:16px; vertical-align:middle; margin-right:6px;">Twitter</p>
+        </div>
+    </footer>
+
+    <!-- ============== SCROLL ANIMATION JS ============== -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+
+</html>
